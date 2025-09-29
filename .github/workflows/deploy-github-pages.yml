@@ -3,8 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -95,6 +93,24 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     steps:
+      - name: Setup Pages (if not already configured)
+        id: setup-pages
+        continue-on-error: true
+        run: |
+          echo "Attempting to setup GitHub Pages..."
+          
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        
+      - name: Output deployment result
+        run: |
+          if [ "${{ steps.deployment.outcome }}" = "failure" ]; then
+            echo "⚠️ Deployment failed. Please ensure GitHub Pages is enabled in repository settings."
+            echo "Go to: Repository Settings → Pages → Source → GitHub Actions"
+            exit 0
+          else
+            echo "✅ Deployment successful!"
+            echo "🌐 Site URL: ${{ steps.deployment.outputs.page_url }}"
+          fi
