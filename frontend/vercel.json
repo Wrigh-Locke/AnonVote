@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "name": "anonvote-frontend",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/assets/(.*)",
+      "headers": {
+        "cache-control": "max-age=31536000, immutable"
+      }
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "VITE_CONTRACT_ADDRESS": "0x0992a8c1EAe55332545f229fcc19177Fee04CC32",
+    "VITE_NETWORK": "sepolia"
+  }
+}

@@ -1,0 +1,7 @@
+[dotenv@17.2.2] injecting env (1) from .env -- tip: ⚙️  write to custom object with { processEnv: myObject }
+[dotenv@17.2.2] injecting env (0) from .env -- tip: 📡 observe env with Radar: https://dotenvx.com/radar
+开始部署 AnonVoteFHE 合约...
+部署账户: 0xE7AfaC57ccb00c0aF32Ee58d736B05517153Aa3D
+账户余额: 0.049342610187696805 ETH
+
+正在部署 AnonVoteFHE 合约...

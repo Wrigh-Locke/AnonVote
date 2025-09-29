@@ -1,0 +1,13 @@
+{
+  "contractAddress": "0x2B2959a798503467D46423B5F9Fd844D769ad2C0",
+  "deployerAddress": "0xd3694b057dAbD2a7C59390d61575d2B7d103ddf0",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deploymentTime": "2025-09-08T09:25:02.739Z",
+  "blockNumber": 9159150,
+  "fheConfig": {
+    "chainId": 11155111,
+    "publicKey": "0x...",
+    "gatewayUrl": "https://gateway.sepolia.zama.ai"
+  }
+}
