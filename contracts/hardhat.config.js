@@ -28,7 +28,7 @@ task("accounts", "Prints the list of accounts", async (taskArgs, hre) => {
 const __RAW_PK = process.env.PRIVATE_KEY || "";
 const __NORM_PK = __RAW_PK && !__RAW_PK.startsWith("0x") ? `0x${__RAW_PK}` : __RAW_PK;
 const PRIVATE_KEY = /^0x[0-9a-fA-F]{64}$/.test(__NORM_PK) ? __NORM_PK : ("0x" + "0".repeat(64));
-const ETHERSCAN_API_KEY = "QB3VMXRZRJ3WVAJ5ASH9823B9VHFBCVV3Y";
+const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY || "your-etherscan-api-key";
 // 注：@fhevm/hardhat-plugin 会基于常量与网络自动扩展 provider，无需显式导入 config
 
 /**
@@ -49,7 +49,7 @@ module.exports = {
     hardhat: {
       chainId: 31337,
       accounts: {
-        mnemonic: "test test test test test test test test test test test junk"
+        mnemonic: process.env.MNEMONIC || "test test test test test test test test test test test junk"
       }
     },
     localhost: {
@@ -59,7 +59,7 @@ module.exports = {
     // Sepolia + FHEVM 公共 gateway/relayer（插件自动处理网关/预编译合约地址）
     sepolia: {
       url: "https://ethereum-sepolia-rpc.publicnode.com",
-      accounts: ["0x7d7d31a66966930d1d9f0ed0162b50bb47280d833bd1d4c0a7178b295f834397"],
+      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 11155111,
     },
   },

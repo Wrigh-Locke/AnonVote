@@ -1,7 +1,7 @@
 // 合约配置
 export const CONTRACT_CONFIG = {
   // 合约地址 - 部署后需要更新
-  address: '0x0992a8c1EAe55332545f229fcc19177Fee04CC32' as `0x${string}`,
+  address: (process.env.VITE_CONTRACT_ADDRESS || '0x0000000000000000000000000000000000000000') as `0x${string}`,
   
   // 合约 ABI - 核心函数接口
   abi: [

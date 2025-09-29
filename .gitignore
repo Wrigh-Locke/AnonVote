@@ -11,10 +11,22 @@ build/
 
 # Environment variables
 .env
+.env.*
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Deployment outputs
+deploy.out
+deploy*.out
+deployment-*.json
+
+# Private keys and sensitive data
+*.key
+*.pem
+mnemonic.txt
+private-key.txt
 
 # IDE
 .vscode/
